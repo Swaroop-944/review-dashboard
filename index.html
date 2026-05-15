@@ -1,0 +1,329 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ReviewIQ Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">
+        <i data-lucide="shield-check"></i>
+      </div>
+
+      <div>
+        <h1>ReviewIQ</h1>
+        <p>AI Review Analytics</p>
+      </div>
+    </div>
+
+    <div class="menu">
+
+      <button onclick="showSection('dashboard')" class="menu-btn active-btn">
+        <i data-lucide="layout-dashboard"></i>
+        Dashboard
+      </button>
+
+      <button onclick="showSection('reviews')" class="menu-btn">
+        <i data-lucide="message-square"></i>
+        Reviews
+      </button>
+
+      <button onclick="showSection('analytics')" class="menu-btn">
+        <i data-lucide="bar-chart-3"></i>
+        Analytics
+      </button>
+
+      <button onclick="showSection('insights')" class="menu-btn">
+        <i data-lucide="sparkles"></i>
+        AI Insights
+      </button>
+
+      <button onclick="showSection('settings')" class="menu-btn">
+        <i data-lucide="settings"></i>
+        Settings
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <!-- Header -->
+    <div class="topbar">
+
+      <div>
+        <h2>Dashboard</h2>
+        <p>Welcome back, Brand Owner 👋</p>
+      </div>
+
+      <button onclick="toggleReport()" class="report-btn">
+        Generate Report
+      </button>
+
+    </div>
+
+    <!-- Report -->
+    <div id="reportBox" class="report-box hidden">
+
+      <div class="report-top">
+        <div class="success-circle">✓</div>
+
+        <button onclick="closeReport()" class="close-btn">
+          ✕
+        </button>
+      </div>
+
+      <h3>Generated AI Report</h3>
+
+      <p>
+        Customer satisfaction improved by 22% this month.
+        Amazon and Shopify showed the highest positive review growth.
+        Customers highly appreciated delivery speed,
+        premium packaging, and product quality.
+      </p>
+
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="content-section">
+
+      <!-- Cards -->
+      <div class="cards">
+
+        <div class="card purple">
+          <h4>Total Reviews</h4>
+          <h1>124,350</h1>
+          <span>↑ 18.7% this year</span>
+        </div>
+
+        <div class="card blue">
+          <h4>Positive Reviews</h4>
+          <h1>92%</h1>
+          <span>↑ 14.6% this year</span>
+        </div>
+
+        <div class="card green">
+          <h4>Platforms Connected</h4>
+          <h1>4</h1>
+          <span>Amazon, Shopify, Flipkart</span>
+        </div>
+
+        <div class="card orange">
+          <h4>AI Accuracy</h4>
+          <h1>98%</h1>
+          <span>↑ 5% improvement</span>
+        </div>
+
+      </div>
+
+      <!-- Graph -->
+      <div class="graph-box">
+        <h3>Review Growth (2015 - 2026)</h3>
+
+        <canvas id="growthChart"></canvas>
+      </div>
+
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="content-section hidden">
+
+      <div class="section-card">
+
+        <h2>Reviews Section</h2>
+
+        <p>
+          All customer reviews from multiple platforms
+        </p>
+
+        <div class="review-list">
+
+          <div class="review-item">
+            <div>
+              <h4>Amazon Customer ⭐⭐⭐⭐⭐</h4>
+              <p>Excellent product and fast delivery.</p>
+            </div>
+
+            <span class="green-text">96% Positive</span>
+          </div>
+
+          <div class="review-item">
+            <div>
+              <h4>Shopify Customer ⭐⭐⭐⭐⭐</h4>
+              <p>Great premium packaging and quality.</p>
+            </div>
+
+            <span class="green-text">94% Positive</span>
+          </div>
+
+          <div class="review-item">
+            <div>
+              <h4>Flipkart Customer ⭐⭐⭐⭐⭐</h4>
+              <p>Smooth shopping experience.</p>
+            </div>
+
+            <span class="green-text">92% Positive</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="content-section hidden">
+
+      <div class="section-card">
+
+        <h2>Analytics Section</h2>
+
+        <p>
+          Track review trends and customer growth.
+        </p>
+
+        <canvas id="analyticsChart"></canvas>
+
+      </div>
+
+    </section>
+
+    <!-- AI INSIGHTS -->
+    <section id="insights" class="content-section hidden">
+
+      <div class="section-card">
+
+        <h2>AI Insights Section</h2>
+
+        <p>
+          AI-powered ecommerce business recommendations.
+        </p>
+
+        <div class="chatbot">
+
+          <div class="bot-msg">
+            👋 Hello! I'm your AI assistant.
+          </div>
+
+          <div class="chat-options">
+            <button>Top positive feedback?</button>
+            <button>Which platform has most growth?</button>
+            <button>Show review trend</button>
+            <button>Improve review score</button>
+          </div>
+
+          <div class="chat-input">
+            <input type="text" placeholder="Ask anything...">
+            <button>➤</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="content-section hidden">
+
+      <div class="section-card settings-flex">
+
+        <div>
+
+          <h2>Settings Section</h2>
+
+          <p>
+            Manage notifications, integrations, and preferences.
+          </p>
+
+          <div class="settings-list">
+
+            <div class="setting-item">
+              <span>Mobile Notifications</span>
+              <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <span>Email Alerts</span>
+              <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <span>Weekly Reports</span>
+              <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Mobile -->
+        <div class="mobile-ui">
+
+          <div class="mobile-screen">
+
+            <h3>ReviewIQ</h3>
+
+            <div class="mobile-setting">
+              Push Notifications
+              <div class="toggle on"></div>
+            </div>
+
+            <div class="mobile-setting">
+              Email Alerts
+              <div class="toggle on"></div>
+            </div>
+
+            <div class="mobile-setting">
+              Weekly Report
+              <div class="toggle"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
